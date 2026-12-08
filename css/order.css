@@ -40,7 +40,6 @@ main:has(.order-product:target) .order-choice {
     box-sizing: border-box;
 }
 
-
 .order-form {
     width: 61%;
 }
@@ -111,6 +110,7 @@ main:has(.order-product:target) .order-choice {
 
 .form-buttons {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
     gap: 26px;
 }
@@ -121,11 +121,14 @@ main:has(.order-product:target) .order-choice {
 }
 
 .form-buttons button[type="submit"] {
-    background-color: #404D38;
+    background: linear-gradient(to left, #293525 50%, #404D38 50%);
+    background-size: 200% 100%;
+    background-position: left;
     color: white;
     border: none;
     padding: 16px 24px;
     font-weight: bold;
+    transition: background-position 0.4s ease;
 }
 
 .form-buttons button[type="reset"] {
@@ -135,10 +138,16 @@ main:has(.order-product:target) .order-choice {
     text-decoration: underline;
     text-underline-offset: 5px;
     padding: 0;
+    transition: color 0.25s ease;
 }
 
-.form-buttons button:hover {
-    opacity: 0.8;
+.form-buttons button[type="submit"]:hover,
+.form-buttons button[type="submit"]:focus-visible {
+    background-position: right;
+}
+
+.form-buttons button[type="reset"]:hover {
+    color: #756353;
 }
 
 .order-choice {

@@ -17,6 +17,7 @@
     border-radius: 50% 50% 2px 2px;
     outline: 1px solid rgba(255, 255, 255, 0.5);
     outline-offset: -8px;
+    animation: imageAppear 0.8s ease;
 }
 
 .hero-text {
@@ -61,22 +62,17 @@
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.25s ease;
 }
 
-.hero-links a span {
+.hero-links a .link-text {
     text-decoration: underline;
     text-underline-offset: 6px;
 }
 
-.hero-links a::after {
-    content: "⟵";
-    margin-right: 8px;
-    font-size: 22px;
-    position: relative;
-}
-
-.hero-links a:hover {
-    opacity: 0.8;
+.hero-links a:hover,
+.hero-links a:focus-visible {
+    color: #756353;
 }
 
 .home-catalogs {
@@ -103,11 +99,21 @@
     border-bottom: 1px solid #D8CBB5;
 }
 
+.catalog-card .product-image {
+    overflow: hidden;
+}
+
 .catalog-card img {
     width: 100%;
     aspect-ratio: 7 / 3;
     object-fit: cover;
     display: block;
+    transition: transform 0.4s ease;
+}
+
+.catalog-card:hover img,
+.catalog-card:focus-visible img {
+    transform: scale(1.05);
 }
 
 .catalog-card .subtitle {
@@ -122,9 +128,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    transition: color 0.25s ease;
 }
 
-.catalog-card:hover h3 {
+.catalog-card:hover h3,
+.catalog-card:focus-visible h3 {
     color: #404D38;
 }
 
@@ -175,16 +183,14 @@
     }
 }
 
-.hero-links a:hover::after {
-    animation: arrowMove 0.6s ease;
-}
-
-@keyframes arrowMove {
-    0%, 100% {
-        left: 0;
+@keyframes imageAppear {
+    from {
+        opacity: 0.7;
+        transform: scale(0.97);
     }
 
-    50% {
-        left: -5px;
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
