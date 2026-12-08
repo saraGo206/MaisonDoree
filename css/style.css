@@ -3,6 +3,13 @@ body {
     color: #35271D;
     font-family: Arial, sans-serif;
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 header {
@@ -35,12 +42,12 @@ nav a {
 }
 
 nav a:hover {
-    color: #384734;
-    border-bottom-color: #384734;
+    color: #404D38;
+    border-bottom-color: #404D38;
 }
 
 nav a.active {
-    border-bottom-color: #384734;
+    border-bottom-color: #404D38;
 }
 
 .subtitle {
@@ -54,7 +61,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #384734;
+    background-color: #404D38;
     color: #F3EADB;
     padding: 32px 12%;
 }
@@ -87,4 +94,42 @@ footer {
     font-size: 13px;
     margin: 0;
     color: #E8DECD;
+}
+
+@media (max-width: 1000px) {
+
+    header,
+    footer {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 6% 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+    nav ul {
+        gap: 20px 16px;
+        max-width: 300px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
 }

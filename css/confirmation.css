@@ -6,7 +6,7 @@
 .confirmation h1 {
     font-family: "David", serif;
     font-size: 64px;
-    color: #384734;
+    color: #404D38;
     margin: 16px 0 24px;
 }
 
@@ -17,21 +17,34 @@
 }
 
 .confirmation a {
-    color: #384734;
+    display: inline-block;
+    background-color: #404D38;
+    color: white;
     font-weight: bold;
-    text-underline-offset: 6px;
+    text-decoration: none;
+    padding: 16px 24px;
 }
 
 .confirmation a:hover {
     opacity: 0.8;
 }
 
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+@media (max-width: 1000px) {
+    .confirmation {
+        padding: 70px 6%;
+    }
+
+    .confirmation h1 {
+        font-size: 52px;
+    }
 }
 
-main {
-    flex: 1;
+@media (max-width: 700px) {
+    .confirmation {
+        padding: 50px 6%;
+    }
+
+    .confirmation h1 {
+        font-size: 42px;
+    }
 }

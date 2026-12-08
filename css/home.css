@@ -20,12 +20,12 @@
 }
 
 .hero-text {
-    width: 36%;
+    width: 48%;
 }
 
 .hero-text h1 {
     font-family: "David", serif;
-    font-size: clamp(36px, 7.5vw, 100px);
+    font-size: clamp(36px, 7.5vw, 84px);
     font-weight: bold;
     line-height: 1.1;
     margin: 20px 0 20px;
@@ -53,7 +53,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 30px;
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .hero-links a {
@@ -72,6 +72,7 @@
     content: "⟵";
     margin-right: 8px;
     font-size: 22px;
+    position: relative;
 }
 
 .hero-links a:hover {
@@ -124,5 +125,62 @@
 }
 
 .catalog-card:hover h3 {
-    color: #384734;
+    color: #404D38;
+}
+
+@media (max-width: 1000px) {
+    .hero, .home-catalogs {
+        padding: 50px 6%;
+    }
+
+    .hero-links {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column-reverse;
+        gap: 30px;
+        padding: 36px 6%;
+    }
+
+    .hero-text, .hero img {
+        width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 52px;
+    }
+
+    .home-catalogs {
+        padding: 36px 6%;
+    }
+
+    .home-catalogs h2 {
+        font-size: 32px;
+    }
+
+    .catalog-links {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .catalog-card {
+        width: 100%;
+    }
+}
+
+.hero-links a:hover::after {
+    animation: arrowMove 0.6s ease;
+}
+
+@keyframes arrowMove {
+    0%, 100% {
+        left: 0;
+    }
+
+    50% {
+        left: -5px;
+    }
 }
