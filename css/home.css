@@ -20,7 +20,7 @@
 }
 
 .hero-text {
-    width: 48%;
+    width: 40%;
 }
 
 .hero-text h1 {
@@ -53,7 +53,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 30px;
-    justify-content: flex-start;
+    justify-content: flex-end;
 }
 
 .hero-links a {
@@ -131,6 +131,10 @@
 @media (max-width: 1000px) {
     .hero, .home-catalogs {
         padding: 50px 6%;
+    }
+
+    .hero-text {
+        width: 48%;
     }
 
     .hero-links {
