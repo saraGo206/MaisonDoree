@@ -1,15 +1,18 @@
+/* פתיחת הסיפור של המאפייה */
 .about-intro {
     margin: 0 12%;
     padding: 32px 0 24px;
     border-bottom: 1px solid #D8CBB5;
 }
 
+/* כותרת הסיפור */
 .about-intro h1 {
     font-family: "David", serif;
     font-size: 64px;
     margin: 12px 0 20px;
 }
 
+/* טקסט ותמונה בכל פרק */
 .about-section {
     display: flex;
     align-items: center;
@@ -19,31 +22,42 @@
     border-bottom: 1px solid #D8CBB5;
 }
 
+/* רוחב הטקסט לצד התמונה */
 .about-text {
     width: 55%;
 }
 
+/* שוליים בהירים בתחתית התמונה כמו תצלום באלבום משפחתי */
 .about-section img {
     width: 38%;
+    box-sizing: border-box;
+    padding: 6px 6px 16px;
+    background-color: #FFFDF8;
+    border: 1px solid #D8CBB5;
+    box-shadow: 0 3px 8px rgba(69, 49, 26, 0.08);
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
+/* החלפת צד התמונה בפרקים הזוגיים */
 .about-section:nth-of-type(even) {
     flex-direction: row-reverse;
 }
 
+/* כותרת ופסקאות בכל פרק */
 .about-text h2 {
     font-family: "David", serif;
     font-size: 32px;
     margin: 0 0 20px;
 }
 
+/* מרווח בין הפסקאות */
 .about-text p {
     line-height: 1.8;
     margin: 0 0 16px;
 }
 
+/* משפט הסיום */
 .slogan {
     font-family: "David", serif;
     font-size: 26px;
@@ -51,6 +65,7 @@
     margin: 32px 12% 20px;
 }
 
+/* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
     .about-intro, .about-section {
         margin: 0 6%;
@@ -65,6 +80,7 @@
     }
 }
 
+/* התאמה למסכים עד 700 פיקסלים */
 @media (max-width: 700px) {
     .about-intro h1 {
         font-size: 48px;

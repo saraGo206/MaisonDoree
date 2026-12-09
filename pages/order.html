@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 
+<!-- הגדרות העמוד וקישורים לקובצי העיצוב -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,29 +12,33 @@
 </head>
 
 <body>
+    <!-- לוגו המאפייה והתפריט הראשי -->
     <header>
         <a href="../index.html">
             <img src="../files/image/לוגו.png" alt="לוגו המאפייה">
         </a>
 
+        <!-- קישורים לעמודי האתר -->
         <nav>
             <ul>
                 <li><a href="../index.html">בית</a></li>
                 <li><a href="breads.html">לחמים ומאפים</a></li>
                 <li><a href="desserts.html">עוגות וקינוחים</a></li>
                 <li><a href="about.html">הסיפור שלנו</a></li>
-                <li><a href="order.html" class="active">הזמנה</a></li>
+                <li><a href="order.html" class="active" aria-current="page">הזמנה</a></li>
             </ul>
         </nav>
 
     </header>
 
     <main>
+        <!-- פתיחת דף ההזמנה -->
         <section class="order-intro">
             <p class="subtitle">Sur commande</p>
             <h1>הזמנה לאיסוף</h1>
         </section>
 
+        <!-- בחירת קטלוג לפני שנבחר מוצר -->
         <section class="order-choice">
             <h2>מה תרצו להזמין?</h2>
             <p>בחרו מוצר באחד המדפים כדי לפתוח את טופס ההזמנה שלו.</p>
@@ -44,95 +49,142 @@
 
         <section class="order-content">
 
+            <!-- המזהה שבקישור קובע איזה מוצר יוצג -->
             <div class="selected-product">
 
+                <!-- עוגת גבינה באסקית -->
                 <article class="order-product" id="cheesecake">
-                    <img src="../files/image/עוגת גבינה באסקית.jpg" alt="עוגת גבינה באסקית">
+                    <div class="product-image">
+                        <img src="../files/image/עוגת גבינה באסקית.jpg" alt="עוגת גבינה באסקית">
+                    </div>
                     <h2>עוגת גבינה באסקית</h2>
                     <p>32 ₪ <span>/ פרוסה</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- טארט לימון ומרנג -->
                 <article class="order-product" id="lemon">
-                    <img src="../files/image/טארט לימון ומרנג.jpg" alt="טארט לימון ומרנג">
+                    <div class="product-image">
+                        <img src="../files/image/טארט לימון ומרנג.jpg" alt="טארט לימון ומרנג">
+                    </div>
                     <h2>טארט לימון ומרנג</h2>
                     <p>29 ₪ <span>/ פרוסה</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
-
+                <!-- עוגת שרלוט פטל -->
                 <article class="order-product" id="charlotte">
-                    <img src="../files/image/עוגת שרלוט פטל.jpg" alt="עוגת שרלוט פטל">
+                    <div class="product-image">
+                        <img src="../files/image/עוגת שרלוט פטל.jpg" alt="עוגת שרלוט פטל">
+                    </div>
                     <h2>עוגת שרלוט פטל</h2>
                     <p>148 ₪ <span>/ עוגה שלמה</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- אקלר שוקולד -->
                 <article class="order-product" id="eclair">
-                    <img src="../files/image/אקלר שוקולד.jpg" alt="אקלר שוקולד">
+                    <div class="product-image">
+                        <img src="../files/image/אקלר שוקולד.jpg" alt="אקלר שוקולד">
+                    </div>
                     <h2>אקלר שוקולד</h2>
                     <p>24 ₪ <span>/ יחידה</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- מקרונים -->
                 <article class="order-product" id="macarons">
-                    <img src="../files/image/מקרונים.jpg" alt="מקרונים">
+                    <div class="product-image">
+                        <img src="../files/image/מקרונים.jpg" alt="מקרונים">
+                    </div>
                     <h2>מקרונים</h2>
                     <p>42 ₪ <span>/ מארז של 6</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- קרם ברולה -->
                 <article class="order-product" id="brulee">
-                    <img src="../files/image/קרם ברולה.jpg" alt="קרם ברולה">
+                    <div class="product-image">
+                        <img src="../files/image/קרם ברולה.jpg" alt="קרם ברולה">
+                    </div>
                     <h2>קרם ברולה</h2>
                     <p>28 ₪ <span>/ מנה</span></p>
                     <a href="desserts.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- לחם מחמצת כפרי -->
                 <article class="order-product" id="sourdough">
 
-                    <img src="../files/image/לחם מחמצת כפרי.jpg" alt="לחם מחמצת כפרי">
+                    <div class="product-image">
+
+                        <img src="../files/image/לחם מחמצת כפרי.jpg" alt="לחם מחמצת כפרי">
+
+                    </div>
                     <h2>לחם מחמצת כפרי</h2>
                     <p>28 ₪ <span>/ כיכר</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- קרואסון חמאה -->
                 <article class="order-product" id="croissant">
 
-                    <img src="../files/image/קרואסון חמאה.jpg" alt="קרואסון חמאה">
+                    <div class="product-image">
+
+                        <img src="../files/image/קרואסון חמאה.jpg" alt="קרואסון חמאה">
+
+                    </div>
                     <h2>קרואסון חמאה</h2>
                     <p>16 ₪ <span>/ יחידה</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- באגט צרפתי -->
                 <article class="order-product" id="baguette">
 
-                    <img src="../files/image/באגט צרפתי.jpg" alt="באגט צרפתי">
+                    <div class="product-image">
+
+                        <img src="../files/image/באגט צרפתי.jpg" alt="באגט צרפתי">
+
+                    </div>
                     <h2>באגט צרפתי</h2>
                     <p>14 ₪ <span>/ יחידה</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- בריוש קלוע -->
                 <article class="order-product" id="brioche">
 
-                    <img src="../files/image/בריוש קלוע.jpg" alt="בריוש קלוע">
+                    <div class="product-image">
+
+                        <img src="../files/image/בריוש קלוע.jpg" alt="בריוש קלוע">
+
+                    </div>
                     <h2>בריוש קלוע</h2>
                     <p>26 ₪ <span>/ כיכר</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
                 </article>
 
-
+                <!-- פוקאצ'ת רוזמרין -->
                 <article class="order-product" id="focaccia">
 
-                    <img src="../files/image/פוקאצ׳ת רוזמרין.jpg" alt="פוקאצ'ת רוזמרין">
+                    <div class="product-image">
+
+                        <img src="../files/image/פוקאצ׳ת רוזמרין.jpg" alt="פוקאצ'ת רוזמרין">
+
+                    </div>
                     <h2>פוקאצ'ת רוזמרין</h2>
                     <p>24 ₪ <span>/ יחידה</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
                 </article>
 
+                <!-- דניש פירות יער -->
                 <article class="order-product" id="danish">
 
-                    <img src="../files/image/דניש פירות יער.jpg" alt="דניש פירות יער">
+                    <div class="product-image">
+
+                        <img src="../files/image/דניש פירות יער.jpg" alt="דניש פירות יער">
+
+                    </div>
                     <h2>דניש פירות יער</h2>
                     <p>18 ₪ <span>/ יחידה</span></p>
                     <a href="breads.html">בחירת מוצר אחר</a>
@@ -142,8 +194,10 @@
 
             <div class="order-form">
                 <h2>פרטי ההזמנה</h2>
+                <!-- פרטי הלקוח והאיסוף -->
                 <form action="confirmation.html">
 
+                    <!-- הערך של for בתווית זהה לערך של id בשדה שלה -->
                     <label for="fullName">שם מלא</label>
                     <input type="text" id="fullName" name="fullName" required>
 
@@ -162,6 +216,7 @@
                         </div>
                     </div>
 
+                    <!-- שליחת הטופס או ניקוי השדות -->
                     <div class="form-buttons">
                         <button type="submit">שליחת הזמנה</button>
                         <button type="reset">איפוס הטופס</button>
@@ -172,6 +227,7 @@
 
     </main>
 
+    <!-- פרטי המאפייה וקישור להורדת התפריט -->
     <footer>
         <div class="footer-brand">
             <h2>Maison Dorée</h2>

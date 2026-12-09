@@ -1,23 +1,28 @@
+/* כותרת דף ההזמנה */
 .order-intro {
     margin: 0 12%;
     padding: 32px 0 24px;
     border-bottom: 1px solid #D8CBB5;
 }
 
+/* כותרת עמוד ההזמנה */
 .order-intro h1 {
     font-family: "David", serif;
     font-size: 64px;
     margin: 12px 0 20px;
 }
 
+/* הסתרת המוצרים לפני הבחירה */
 .order-product {
     display: none;
 }
 
+/* הצגת המוצר שהמזהה שלו מופיע בקישור */
 .order-product:target {
     display: block;
 }
 
+/* האזור המשותף למוצר ולטופס */
 .order-content {
     display: none;
     justify-content: space-between;
@@ -25,25 +30,33 @@
     padding: 40px 12% 60px;
 }
 
+/* הצגת הטופס כשנבחר מוצר */
 .order-content:has(.order-product:target) {
     display: flex;
 }
 
+/* הסתרת ההפניה לקטלוג אחרי הבחירה */
 main:has(.order-product:target) .order-choice {
     display: none;
 }
 
+/* רקע ומרווח סביב המוצר שנבחר */
 .selected-product {
     width: 34%;
-    background-color: #EFE6D4;
+    background-color: #F4EEE1;
+    border: 1px solid #D8CBB5;
+    border-top: 2px solid #AD9168;
+    border-radius: 6px;
     padding: 20px;
     box-sizing: border-box;
 }
 
+/* רוחב הטופס לצד המוצר */
 .order-form {
     width: 61%;
 }
 
+/* תמונת המוצר שנבחר */
 .order-product img {
     width: 100%;
     aspect-ratio: 3 / 2;
@@ -51,63 +64,82 @@ main:has(.order-product:target) .order-choice {
     display: block;
 }
 
+/* שם המוצר, המחיר וקישור החזרה */
 .order-product h2 {
     font-family: "David", serif;
     font-size: 28px;
     margin: 16px 0 12px;
 }
 
+/* ריווח המחיר */
 .order-product p {
     margin: 0 0 24px;
 }
 
+/* קישור חזרה לקטלוג */
 .order-product a {
     color: #35271D;
     text-underline-offset: 5px;
 }
 
+/* רמז עדין שאפשר לחזור לבחירת מוצר */
+.order-product a:hover,
+.order-product a:focus-visible {
+    color: #404D38;
+    text-decoration-thickness: 2px;
+}
+
+/* כותרת לכל שדה */
 .order-form label {
     display: block;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
+/* עיצוב שדות הקלט */
 .order-form input {
     width: 100%;
     padding: 14px 12px;
     background-color: #FFFDF8;
     border: 1px solid #AA9984;
+    border-radius: 6px;
     font: inherit;
     color: inherit;
     box-sizing: border-box;
     margin-bottom: 20px;
 }
 
+/* סימון השדה שבו מקלידים */
 .order-form input:focus {
     outline: 2px solid #404D38;
     outline-offset: 4px;
 }
 
+/* שמירת צבע השדה במילוי אוטומטי */
 .order-form input:-webkit-autofill {
     box-shadow: 0 0 0 1000px #FFFDF8 inset;
     -webkit-text-fill-color: #35271D;
 }
 
+/* כמות ותאריך איסוף באותה שורה */
 .form-row {
     display: flex;
     justify-content: space-between;
 }
 
-.form-row>div {
+/* רוחב כל שדה בשורה */
+.form-row > div {
     width: 47.5%;
 }
 
+/* כותרת הטופס */
 .order-form h2 {
     font-family: "David", serif;
     font-size: 28px;
     margin: 0 0 24px;
 }
 
+/* סידור כפתורי הטופס */
 .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -115,22 +147,24 @@ main:has(.order-product:target) .order-choice {
     gap: 26px;
 }
 
+/* גופן וסמן עכבר לכפתורים */
 .form-buttons button {
     font: inherit;
     cursor: pointer;
 }
 
+/* כפתור שליחת ההזמנה */
 .form-buttons button[type="submit"] {
-    background: linear-gradient(to left, #293525 50%, #404D38 50%);
-    background-size: 200% 100%;
-    background-position: left;
+    background-color: #404D38;
+    border-radius: 6px;
     color: white;
     border: none;
     padding: 16px 24px;
     font-weight: bold;
-    transition: background-position 0.4s ease;
+    transition: background-color 0.15s;
 }
 
+/* כפתור ניקוי השדות */
 .form-buttons button[type="reset"] {
     background: none;
     border: none;
@@ -141,30 +175,36 @@ main:has(.order-product:target) .order-choice {
     transition: color 0.25s ease;
 }
 
+/* הדגשת הכפתורים במעבר עכבר */
 .form-buttons button[type="submit"]:hover,
 .form-buttons button[type="submit"]:focus-visible {
-    background-position: right;
+    background-color: #293525;
 }
 
-.form-buttons button[type="reset"]:hover {
+.form-buttons button[type="reset"]:hover,
+.form-buttons button[type="reset"]:focus-visible {
     color: #756353;
 }
 
+/* בחירת קטלוג כשנכנסים בלי מוצר */
 .order-choice {
     padding: 40px 12% 60px;
 }
 
+/* כותרת בחירת הקטלוג */
 .order-choice h2 {
     font-family: "David", serif;
     font-size: 32px;
     margin: 0 0 16px;
 }
 
+/* הנחיה לבחירת מוצר */
 .order-choice p {
     line-height: 1.8;
     margin: 0 0 24px;
 }
 
+/* קישורים לשני הקטלוגים */
 .order-choice a {
     display: inline-block;
     color: #404D38;
@@ -177,6 +217,7 @@ main:has(.order-product:target) .order-choice {
     opacity: 0.8;
 }
 
+/* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
     .order-intro {
         margin: 0 6%;
@@ -192,6 +233,7 @@ main:has(.order-product:target) .order-choice {
     }
 }
 
+/* התאמה למסכים עד 700 פיקסלים */
 @media (max-width: 700px) {
     .order-intro h1 {
         font-size: 42px;
@@ -208,11 +250,34 @@ main:has(.order-product:target) .order-choice {
     }
 
     .order-choice a {
-        display: inline-block;
         margin: 8px;
     }
 
     .form-buttons {
         flex-wrap: wrap;
+    }
+}
+
+/* התמונה מתחילה מעט מוגדלת וחוזרת לגודלה בתוך המסגרת */
+@keyframes photoZoom {
+    from {
+        transform: scale(1.03);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* תנועה רק אם לא נבחרה הפחתת תנועה במכשיר */
+@media (prefers-reduced-motion: no-preference) {
+    /* התמונה מתקרבת לגודלה הרגיל פעם אחת בבחירת מוצר */
+    .order-product:target img {
+        animation: photoZoom 0.4s ease-out;
+    }
+
+    /* לחיצה קצרה על כפתור השליחה */
+    .form-buttons button[type="submit"]:active {
+        transform: translateY(1px);
     }
 }

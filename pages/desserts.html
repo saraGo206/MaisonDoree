@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 
+<!-- הגדרות העמוד וקישורים לקובצי העיצוב -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,16 +12,18 @@
 </head>
 
 <body>
+    <!-- לוגו המאפייה והתפריט הראשי -->
     <header>
         <a href="../index.html">
             <img src="../files/image/לוגו.png" alt="לוגו המאפייה">
         </a>
 
+        <!-- קישורים לעמודי האתר -->
         <nav>
             <ul>
                 <li><a href="../index.html">בית</a></li>
                 <li><a href="breads.html">לחמים ומאפים</a></li>
-                <li><a href="desserts.html" class="active">עוגות וקינוחים</a></li>
+                <li><a href="desserts.html" class="active" aria-current="page">עוגות וקינוחים</a></li>
                 <li><a href="about.html">הסיפור שלנו</a></li>
                 <li><a href="order.html">הזמנה</a></li>
             </ul>
@@ -28,6 +31,7 @@
 
     </header>
     <main>
+        <!-- הקדמה לקטלוג -->
         <section class="catalog-intro">
             <p class="subtitle">Pâtisserie</p>
 
@@ -40,7 +44,9 @@
             </p>
         </section>
 
+        <!-- כרטיסי המוצרים -->
         <section class="products">
+            <!-- עוגת גבינה באסקית -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/עוגת גבינה באסקית.jpg" alt="עוגת גבינה באסקית">
@@ -48,10 +54,11 @@
                 <h2>עוגת גבינה באסקית</h2>
                 <div class="product-details">
                     <p>32 ₪ <span>/ פרוסה</span></p>
-                    <a href="order.html#cheesecake"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#cheesecake">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
             </article>
 
+            <!-- טארט לימון ומרנג -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/טארט לימון ומרנג.jpg" alt="טארט לימון ומרנג">
@@ -59,11 +66,11 @@
                 <h2>טארט לימון ומרנג</h2>
                 <div class="product-details">
                     <p>29 ₪ <span>/ פרוסה</span></p>
-                    <a href="order.html#lemon"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#lemon">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
             </article>
 
-
+            <!-- עוגת שרלוט פטל -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/עוגת שרלוט פטל.jpg" alt="עוגת שרלוט פטל">
@@ -71,10 +78,11 @@
                 <h2>עוגת שרלוט פטל</h2>
                 <div class="product-details">
                     <p>148 ₪ <span>/ עוגה שלמה</span></p>
-                    <a href="order.html#charlotte"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#charlotte">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
             </article>
 
+            <!-- אקלר שוקולד -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/אקלר שוקולד.jpg" alt="אקלר שוקולד">
@@ -82,10 +90,11 @@
                 <h2>אקלר שוקולד</h2>
                 <div class="product-details">
                     <p>24 ₪ <span>/ יחידה</span></p>
-                    <a href="order.html#eclair"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#eclair">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
             </article>
 
+            <!-- מקרונים -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/מקרונים.jpg" alt="מקרונים">
@@ -93,12 +102,12 @@
                 <h2>מקרונים</h2>
                 <div class="product-details">
                     <p>42 ₪ <span>/ מארז של 6</span></p>
-                    <a href="order.html#macarons"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#macarons">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
 
             </article>
 
-
+            <!-- קרם ברולה -->
             <article class="product">
                 <div class="product-image">
                     <img src="../files/image/קרם ברולה.jpg" alt="קרם ברולה">
@@ -106,14 +115,14 @@
                 <h2>קרם ברולה</h2>
                 <div class="product-details">
                     <p>28 ₪ <span>/ מנה</span></p>
-                    <a href="order.html#brulee"><span class="link-text">להזמנה</span> <span class="arrow" aria-hidden="true">←</span></a>
+                    <a href="order.html#brulee">להזמנה <span class="arrow" aria-hidden="true">←</span></a>
                 </div>
             </article>
-
 
         </section>
     </main>
     
+    <!-- פרטי המאפייה וקישור להורדת התפריט -->
     <footer>
         <div class="footer-brand">
             <h2>Maison Dorée</h2>
@@ -130,7 +139,6 @@
         </div>
 
     </footer>
-
 
 </body>
 

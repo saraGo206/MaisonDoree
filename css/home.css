@@ -1,3 +1,4 @@
+/* אזור הפתיחה של דף הבית */
 .hero {
     flex-direction: row-reverse;
     display: flex;
@@ -8,22 +9,43 @@
     border-bottom: 1px solid #D8CBB5;
 }
 
-.hero img {
+/* חלון הראווה: הקשת נשארת קבועה והתמונה נעה בתוכה */
+.shop-window {
+    position: relative;
     width: 46%;
-    height: auto;
+    overflow: hidden;
     aspect-ratio: 7 / 6;
-    object-fit: cover;
-    object-position: center 60%;
     border-radius: 50% 50% 2px 2px;
-    outline: 1px solid rgba(255, 255, 255, 0.5);
-    outline-offset: -8px;
-    animation: imageAppear 0.8s ease;
+    border: 1px solid #C6B69A;
+    box-sizing: border-box;
 }
 
+/* קו פנימי קבוע שעוקב אחרי הקשת גם כשהתמונה נעה */
+.shop-window::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255, 253, 248, 0.6);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* התמונה ממלאת את החלון גם בזמן התנועה */
+.shop-window img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+}
+
+/* הכותרות והטקסט לצד התמונה */
 .hero-text {
+    text-align: right;
     width: 40%;
 }
 
+/* שם המאפייה */
 .hero-text h1 {
     font-family: "David", serif;
     font-size: clamp(36px, 7.5vw, 84px);
@@ -32,6 +54,7 @@
     margin: 20px 0 20px;
 }
 
+/* הכותרת שמתחת לשם */
 .hero-text h2 {
     font-family: "David", serif;
     font-size: 26px;
@@ -39,16 +62,19 @@
     margin: 0 0 22px;
 }
 
+/* ריווח פסקת הפתיחה */
 .hero-text p {
     line-height: 1.75;
     margin: 0 0 26px;
 }
 
+/* השורה בצרפתית מעל שם המאפייה */
 .hero-text .subtitle {
     margin: 0;
     line-height: 1.3;
 }
 
+/* קישורים מהפתיחה לקטלוגים */
 .hero-links {
     display: flex;
     align-items: center;
@@ -57,6 +83,7 @@
     justify-content: flex-end;
 }
 
+/* קישורים לבחירת קטלוג */
 .hero-links a {
     color: #35271D;
     font-weight: bold;
@@ -65,6 +92,7 @@
     transition: color 0.25s ease;
 }
 
+/* קו מתחת לטקסט של הקישור */
 .hero-links a .link-text {
     text-decoration: underline;
     text-underline-offset: 6px;
@@ -75,22 +103,26 @@
     color: #756353;
 }
 
+/* אזור הקטלוגים בדף הבית */
 .home-catalogs {
     padding: 70px 12%;
 }
 
+/* כותרת אזור הקטלוגים */
 .home-catalogs h2 {
     font-family: "David", serif;
     font-size: 42px;
     margin: 0 0 30px;
 }
 
+/* שני הקטלוגים זה לצד זה */
 .catalog-links {
     display: flex;
     justify-content: space-between;
     gap: 2%;
 }
 
+/* כרטיס קטלוג */
 .catalog-card {
     width: 49%;
     color: #35271D;
@@ -99,10 +131,7 @@
     border-bottom: 1px solid #D8CBB5;
 }
 
-.catalog-card .product-image {
-    overflow: hidden;
-}
-
+/* תמונת הקטלוג הרחבה */
 .catalog-card img {
     width: 100%;
     aspect-ratio: 7 / 3;
@@ -111,16 +140,19 @@
     transition: transform 0.4s ease;
 }
 
+/* הגדלה עדינה של התמונה */
 .catalog-card:hover img,
 .catalog-card:focus-visible img {
-    transform: scale(1.05);
+    transform: scale(1.02);
 }
 
+/* כותרות הכרטיס */
 .catalog-card .subtitle {
     font-size: 16px;
     margin: 16px 0 8px;
 }
 
+/* שם הקטלוג והחץ שבקצה השורה */
 .catalog-card h3 {
     font-family: "David", serif;
     font-size: 28px;
@@ -136,6 +168,17 @@
     color: #404D38;
 }
 
+/* תזוזה קלה של החץ לכיוון הקישור */
+.catalog-card .arrow {
+    transition: transform 0.15s;
+}
+
+.catalog-card:hover .arrow,
+.catalog-card:focus-visible .arrow {
+    transform: translateX(-3px) scaleX(0.75);
+}
+
+/* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
     .hero, .home-catalogs {
         padding: 50px 6%;
@@ -150,6 +193,7 @@
     }
 }
 
+/* התאמה למסכים עד 700 פיקסלים */
 @media (max-width: 700px) {
     .hero {
         flex-direction: column-reverse;
@@ -157,7 +201,7 @@
         padding: 36px 6%;
     }
 
-    .hero-text, .hero img {
+    .hero-text, .shop-window {
         width: 100%;
     }
 
@@ -183,14 +227,35 @@
     }
 }
 
-@keyframes imageAppear {
+/* מבט לתוך המאפייה: התמונה מתרחקת מעט עד שהיא מתיישבת בקשת */
+@keyframes windowView {
     from {
-        opacity: 0.7;
-        transform: scale(0.97);
+        transform: scale(1.035);
+        opacity: 0.86;
     }
 
     to {
-        opacity: 1;
         transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* הפעלת תנועת הכניסה כשלא נבחרה הפחתת תנועה במכשיר */
+@media (prefers-reduced-motion: no-preference) {
+    .shop-window img {
+        animation: windowView 0.65s ease-out;
+    }
+}
+
+/* בהעדפה לתנועה מופחתת מדגישים את הקטלוג בעזרת צבע בלבד */
+@media (prefers-reduced-motion: reduce) {
+    .catalog-card:hover img,
+    .catalog-card:focus-visible img {
+        transform: none;
+    }
+
+    .catalog-card:hover .arrow,
+    .catalog-card:focus-visible .arrow {
+        transform: scaleX(0.75);
     }
 }

@@ -1,21 +1,25 @@
+/* פתיחת הקטלוג */
 .catalog-intro {
     margin: 0 12%;
     padding: 50px 0 40px;
     border-bottom: 1px solid #D8CBB5;
 }
 
+/* כותרת הקטלוג */
 .catalog-intro h1 {
     font-family: "David", serif;
     font-size: 76px;
     margin: 12px 0 20px;
 }
 
+/* רוחב פסקת ההקדמה */
 .catalog-intro .intro {
     max-width: 650px;
     margin: 0;
     line-height: 1.8;
 }
 
+/* סידור כרטיסי המוצרים בשורות ובעמודות */
 .products {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -23,75 +27,103 @@
     padding: 50px 12%;
 }
 
+/* תמונת המוצר */
 .product img {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
 }
 
-.product img:hover {
-    transform: scale(1.05);
-}
-
-.product-image {
-    overflow: hidden;
-}
-
+/* שם המוצר */
 .product h2 {
     font-family: "David", serif;
     font-size: 28px;
-    margin: 16px 0 8px;
+    margin: 14px 14px 8px;
 }
 
+/* מחיר וקישור להזמנה בתחתית הכרטיס */
 .product-details {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: auto;
+    margin: auto 14px 14px;
 }
 
+/* מחיר ויחידת מכירה */
 .product p {
     font-size: 18px;
     font-weight: bold;
     margin: 0;
 }
 
+/* יחידת המכירה לצד המחיר */
 .product p span {
     font-size: 14px;
     font-weight: normal;
     color: #756353;
 }
 
+/* קישור הזמנה במסגרת דקה */
 .product a {
     margin-right: auto;
-    color: #404D38;
+    color: #58402E;
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
-    transition: color 0.25s ease;
+    padding: 8px 12px;
+    border: 1px solid #B9A58D;
+    border-radius: 6px;
+    transition: border-color 0.15s, background-color 0.15s;
 }
 
-.product a .link-text {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-}
-
+/* הדגשת קישור ההזמנה */
 .product a:hover,
 .product a:focus-visible {
-    color: #756353;
+    border-color: #8C6747;
+    background-color: #F5EADB;
 }
 
+/* המסגרת והרקע של כרטיס המוצר */
 .product {
     display: flex;
     flex-direction: column;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #D8CBB5;
+    min-width: 0;
+    background-color: #FFFDF8;
+    border: 1px solid #D8CBB5;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
 }
 
+/* צל עדין במעבר עכבר או כשהקישור מקבל מיקוד */
+.product:hover,
+.product:focus-within {
+    border-color: #AC9168;
+    box-shadow: 0 4px 12px rgba(69, 49, 26, 0.10);
+}
+
+/* הכרטיס עולה מעט יחד עם הופעת הצל, בלי להזיז את הכרטיסים שלידו */
+@media (prefers-reduced-motion: no-preference) {
+    /* זום עדין במעבר על הכרטיס או במיקוד בקישור ההזמנה */
+    .product img {
+        transition: transform 0.32s ease-out;
+    }
+
+    .product:hover img,
+    .product:focus-within img {
+        transform: scale(1.04);
+    }
+
+    .product:hover,
+    .product:focus-within {
+        transform: translateY(-1px);
+    }
+}
+
+/* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
     .catalog-intro {
         margin: 0 6%;
@@ -107,6 +139,7 @@
     }
 }
 
+/* התאמה למסכים עד 700 פיקסלים */
 @media (max-width: 700px) {
     .catalog-intro {
         padding: 32px 0 24px;
@@ -117,7 +150,6 @@
     }
 
     .products {
-        grid-template-columns: repeat(2, 1fr);
         gap: 20px 16px;
         padding: 30px 6%;
     }
@@ -134,8 +166,14 @@
         flex-direction: column;
         align-items: flex-start;
     }
+
+    /* במסך צר קישור ההזמנה מתחיל מתחת למחיר */
+    .product a {
+        margin-right: 0;
+    }
 }
 
+/* התאמה למסכים עד 360 פיקסלים */
 @media (max-width: 360px) {
     .products {
         grid-template-columns: 1fr;

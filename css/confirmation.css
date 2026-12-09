@@ -1,8 +1,27 @@
+/* פתק אישור ההזמנה ושוליו המקווקווים */
 .confirmation {
     text-align: center;
-    padding: 90px 12%;
+    max-width: 660px;
+    margin: 64px auto;
+    padding: 48px 24px;
+    background-color: #FFFDF8;
+    border: 1px solid #D8CBB5;
+    border-bottom: 2px dashed #B8A78C;
+    box-shadow: 0 5px 18px rgba(69, 49, 26, 0.07);
 }
 
+/* החותמת הצרפתית בראש פתק האישור */
+.receipt-stamp {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 16px;
+    border: 3px double #69745D;
+    border-radius: 50%;
+    color: #46553D;
+    transform: rotate(-4deg);
+}
+
+/* כותרת האישור */
 .confirmation h1 {
     font-family: "David", serif;
     font-size: 64px;
@@ -10,14 +29,18 @@
     margin: 16px 0 24px;
 }
 
+/* הודעת התודה */
 .confirmation p:not(.subtitle) {
     font-size: 18px;
     line-height: 1.8;
     margin: 0 0 32px;
 }
 
+/* כפתור חזרה לדף הבית */
 .confirmation a {
     display: inline-block;
+    border-radius: 6px;
+    transition: background-color 0.15s;
     background-color: #404D38;
     color: white;
     font-weight: bold;
@@ -25,13 +48,16 @@
     padding: 16px 24px;
 }
 
-.confirmation a:hover {
-    opacity: 0.8;
+/* הכהיית הכפתור במעבר עכבר ובמיקוד */
+.confirmation a:hover,
+.confirmation a:focus-visible {
+    background-color: #293525;
 }
 
+/* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
     .confirmation {
-        padding: 70px 6%;
+        margin: 48px auto;
     }
 
     .confirmation h1 {
@@ -39,12 +65,34 @@
     }
 }
 
+/* התאמה למסכים עד 700 פיקסלים */
 @media (max-width: 700px) {
     .confirmation {
-        padding: 50px 6%;
+        margin: 32px 6%;
+        padding: 32px 16px;
     }
 
     .confirmation h1 {
         font-size: 42px;
+    }
+}
+
+/* החותמת מתקרבת לנייר ומקבלת את צבע הדיו המלא */
+@keyframes stampPrint {
+    from {
+        opacity: 0.55;
+        transform: rotate(-7deg) scale(1.08);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(-4deg) scale(1);
+    }
+}
+
+/* החתמה חד־פעמית בכניסה לדף האישור */
+@media (prefers-reduced-motion: no-preference) {
+    .receipt-stamp {
+        animation: stampPrint 0.28s ease-out;
     }
 }

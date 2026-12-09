@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 
+<!-- הגדרות העמוד וקישורים לקובצי העיצוב -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,14 +12,16 @@
 </head>
 
 <body>
+    <!-- לוגו המאפייה והתפריט הראשי -->
     <header>
         <a href="index.html">
             <img src="files/image/לוגו.png" alt="לוגו המאפייה">
         </a>
 
+        <!-- קישורים לעמודי האתר -->
         <nav>
             <ul>
-                <li><a href="index.html" class="active">בית</a></li>
+                <li><a href="index.html" class="active" aria-current="page">בית</a></li>
                 <li><a href="pages/breads.html">לחמים ומאפים</a></li>
                 <li><a href="pages/desserts.html">עוגות וקינוחים</a></li>
                 <li><a href="pages/about.html">הסיפור שלנו</a></li>
@@ -29,9 +32,13 @@
     </header>
 
     <main>
+        <!-- פתיחת דף הבית -->
         <section class="hero">
 
-            <img src="files/image/פנים המאפייה.jpg" alt="פנים המאפייה">
+            <!-- חלון ראווה בצורת קשת -->
+            <div class="shop-window">
+                <img src="files/image/פנים המאפייה.jpg" alt="פנים המאפייה">
+            </div>
             <div class="hero-text">
                 <p class="subtitle">Boulangerie · Pâtisserie</p>
                 <h1>מז׳ון דורה</h1>
@@ -51,6 +58,7 @@
 
         </section>
 
+        <!-- בחירה בין שני הקטלוגים -->
         <section class="home-catalogs">
             <h2>מה בתנור?</h2>
 
@@ -76,6 +84,7 @@
         </section>
     </main>
 
+    <!-- פרטי המאפייה וקישור להורדת התפריט -->
     <footer>
         <div class="footer-brand">
             <h2>Maison Dorée</h2>
