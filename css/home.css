@@ -180,7 +180,9 @@
 
 /* התאמה למסכים עד 1000 פיקסלים */
 @media (max-width: 1000px) {
-    .hero, .home-catalogs {
+
+    .hero,
+    .home-catalogs {
         padding: 50px 6%;
     }
 
@@ -201,7 +203,8 @@
         padding: 36px 6%;
     }
 
-    .hero-text, .shop-window {
+    .hero-text,
+    .shop-window {
         width: 100%;
     }
 
@@ -227,28 +230,21 @@
     }
 }
 
-/* מבט לתוך המאפייה: התמונה מתרחקת מעט עד שהיא מתיישבת בקשת */
-@keyframes windowView {
-    from {
-        transform: scale(1.035);
-        opacity: 0.86;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-/* הפעלת תנועת הכניסה כשלא נבחרה הפחתת תנועה במכשיר */
+/* הגדלה והתבהרות במעבר העכבר כאשר לא נבחרה הפחתת תנועה */
 @media (prefers-reduced-motion: no-preference) {
     .shop-window img {
-        animation: windowView 0.65s ease-out;
+        transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .shop-window img:hover {
+        transform: scale(1.05);
+        filter: brightness(1.08) saturate(1.1);
     }
 }
 
 /* בהעדפה לתנועה מופחתת מדגישים את הקטלוג בעזרת צבע בלבד */
 @media (prefers-reduced-motion: reduce) {
+
     .catalog-card:hover img,
     .catalog-card:focus-visible img {
         transform: none;

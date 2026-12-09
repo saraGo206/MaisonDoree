@@ -79,14 +79,15 @@ main:has(.order-product:target) .order-choice {
 /* קישור חזרה לקטלוג */
 .order-product a {
     color: #35271D;
+    text-decoration: underline;
     text-underline-offset: 5px;
 }
 
-/* רמז עדין שאפשר לחזור לבחירת מוצר */
+/* הסרה מיידית של הקו בלי לשנות את צבע הכיתוב */
 .order-product a:hover,
+.order-product a:active,
 .order-product a:focus-visible {
-    color: #404D38;
-    text-decoration-thickness: 2px;
+    text-decoration: none;
 }
 
 /* כותרת לכל שדה */
@@ -147,43 +148,39 @@ main:has(.order-product:target) .order-choice {
     gap: 26px;
 }
 
-/* גופן וסמן עכבר לכפתורים */
+/* גופן, מסגרת וגובה אחיד לכפתורים */
 .form-buttons button {
     font: inherit;
     cursor: pointer;
+    border: 1px solid #404D38;
+    border-radius: 2px;
+    padding: 15px 24px;
+    transition: background-color 0.15s;
 }
 
 /* כפתור שליחת ההזמנה */
 .form-buttons button[type="submit"] {
     background-color: #404D38;
-    border-radius: 6px;
-    color: white;
-    border: none;
-    padding: 16px 24px;
+    color: #F3EADB;
     font-weight: bold;
-    transition: background-color 0.15s;
 }
 
-/* כפתור ניקוי השדות */
+/* כפתור איפוס במסגרת בלבד */
 .form-buttons button[type="reset"] {
-    background: none;
-    border: none;
-    color: #35271D;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    padding: 0;
-    transition: color 0.25s ease;
+    background-color: transparent;
+    color: #404D38;
 }
 
-/* הדגשת הכפתורים במעבר עכבר */
+/* התכהות עדינה של כפתור השליחה */
 .form-buttons button[type="submit"]:hover,
 .form-buttons button[type="submit"]:focus-visible {
     background-color: #293525;
 }
 
+/* רקע בהיר בכפתור האיפוס במעבר עכבר */
 .form-buttons button[type="reset"]:hover,
 .form-buttons button[type="reset"]:focus-visible {
-    color: #756353;
+    background-color: #EFE6D4;
 }
 
 /* בחירת קטלוג כשנכנסים בלי מוצר */
